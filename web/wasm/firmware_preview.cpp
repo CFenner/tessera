@@ -206,7 +206,7 @@ uint8_t *preview_fonts(const char *key, int size) {
   return nullptr;
 }
 int preview_init(int w, int h, int display_dpi, int columns, int rows) {
-  if (display || !profile || w < 160 || h < 160 || w > 2560 || h > 2560 || columns < 1 || rows < 1 ||
+  if (display || !profile || w < 128 || h < 128 || w > 2560 || h > 2560 || columns < 1 || rows < 1 ||
       columns > 8 || rows > 8 || columns * rows > 64) return 0;
   width = w; height = h;
   lv_init();

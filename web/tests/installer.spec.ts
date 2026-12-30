@@ -216,4 +216,9 @@ describe("a board someone added", () => {
     expect(profiles[0].shape.dpi).not.toBe(173);
     expect(validPreviewShape(profiles[0].shape)).toBe(true);
   });
+  it("is previewed down to a glass of 128 pixels", () => {
+    const [{ shape }] = previewProfiles({ "own-x": { ...board("own-x", { dpi: 143, look: "compact" }), own } });
+    expect(validPreviewShape({ ...shape, width: 128, height: 128, columns: 1, rows: 1 })).toBe(true);
+    expect(validPreviewShape({ ...shape, width: 127, height: 128, columns: 1, rows: 1 })).toBe(false);
+  });
 });

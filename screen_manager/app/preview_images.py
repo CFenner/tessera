@@ -60,7 +60,7 @@ async def answer(manager, data):
         raise ValueError('An image request and preview shape are required.')
     shape, command = data['shape'], data['request']
     width, height = shape.get('width'), shape.get('height')
-    if any(type(n) is not int or not 160 <= n <= 2560 for n in (width, height)):
+    if any(type(n) is not int or not 128 <= n <= 2560 for n in (width, height)):
         raise ValueError('Invalid preview image dimensions.')
     fields = command.get('data')
     if command.get('service') != 'esphome.screen_camera' or command.get('event') is not True or command.get('templates'):

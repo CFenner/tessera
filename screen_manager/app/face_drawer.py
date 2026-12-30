@@ -75,7 +75,7 @@ def glass_of(given):
     """The glass a browser asks for, as draw.mjs takes it; ValueError for one no screen has."""
     if not isinstance(given, dict):
         raise ValueError('A preview glass is required.')
-    bounds = {'width': (160, 2560), 'height': (160, 2560), 'dpi': (60, 400), 'columns': (1, 8), 'rows': (1, 8), 'inks': (0, 16)}
+    bounds = {'width': (128, 2560), 'height': (128, 2560), 'dpi': (60, 400), 'columns': (1, 8), 'rows': (1, 8), 'inks': (0, 16)}
     glass = {}
     for name, (least, most) in bounds.items():
         value = given.get(name)

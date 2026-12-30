@@ -106,7 +106,7 @@ watch(() => install.unfinishedHere?.file, async (file) => { if (file) { await ne
           <div v-for="axis in (['width', 'height', 'columns', 'rows'] as const)" :key="axis" class="field">
             <label class="f-label" :for="`virtual-${axis}`">{{ t(`editor.preview.${axis}`) }}</label>
             <input :id="`virtual-${axis}`" type="number" v-model.number="install.previewForm[axis]" required step="1"
-              :min="axis === 'width' || axis === 'height' ? 160 : 1" :max="axis === 'width' || axis === 'height' ? 2560 : 8" />
+              :min="axis === 'width' || axis === 'height' ? 128 : 1" :max="axis === 'width' || axis === 'height' ? 2560 : 8" />
           </div>
         </details>
       </div>

@@ -122,6 +122,21 @@ class TheKit(unittest.TestCase):
         self.assertEqual((found['board'], found['catalog']['status'], found['catalog']['recommended'], found['own']['maker']),
                          ('own-proto', 'experimental', False, 'Someone'))
 
+    def test_the_smallest_glass(self):
+        """128 x 128, as the 0.85 inch of an M5Stack AtomS3; a pixel less is refused."""
+        def glass(width, height):
+            text = BOARD
+            for old, new in (('PANEL_W: "480"', f'PANEL_W: "{width}"'), ('PANEL_H: "480"', f'PANEL_H: "{height}"'),
+                             ('GRID_COLS: "2"', 'GRID_COLS: "1"'), ('GRID_ROWS: "3"', 'GRID_ROWS: "1"')):
+                self.assertIn(old, text)
+                text = text.replace(old, new)
+            return asyncio.run(own_boards.shape_of(about(), text))
+        found = glass(128, 128)
+        self.assertEqual((found['width'], found['height']), (128, 128))
+        for size in ((127, 128), (128, 127)):
+            with self.subTest(size), self.assertRaisesRegex(board_file.BoardError, 'cannot be right'):
+                glass(*size)
+
     def test_what_does_not_work_out_is_said(self):
         for board, word in ((BOARD.replace('DISPLAY_DPI: "170"', 'DISPLAY_DPI: "abc"'), 'sizes'),
                             (BOARD.replace('../hardware/parts/gt911.yaml', '../hardware/parts/gt999.yaml'), 'gt999'),

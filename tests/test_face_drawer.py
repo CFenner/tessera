@@ -69,6 +69,14 @@ class A:
     def path(self): return self.at
 
 
+class Glass(unittest.TestCase):
+    def test_the_smallest_glass(self):
+        self.assertEqual(face_drawer.glass_of({**GLASS, 'width': 128, 'height': 128})['width'], 128)
+        for side in ('width', 'height'):
+            with self.subTest(side), self.assertRaises(ValueError):
+                face_drawer.glass_of({**GLASS, side: 127})
+
+
 class Process(unittest.IsolatedAsyncioTestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()

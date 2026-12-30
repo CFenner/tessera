@@ -78,7 +78,7 @@ def shape(folder):
     for name, limit in ceilings.items():
         if int(values[name]) > limit:
             raise BoardError(f'substitutions: {name} is at most {limit}')
-    if not (160 <= found['width'] <= 2560 and 160 <= found['height'] <= 2560 and 60 <= found['dpi'] <= 500):
+    if not (128 <= found['width'] <= 2560 and 128 <= found['height'] <= 2560 and 60 <= found['dpi'] <= 500):
         raise BoardError(f'its glass reads as {found["width"]} x {found["height"]} at {found["dpi"]} dpi, which cannot be right')
     found['catalog'].update(order=len(profiles.CATALOG), recommended=False)
     found['own'] = {name: board[name] for name in ABOUT}

@@ -83,7 +83,7 @@ async def answer(manager, data):
         raise ValueError('A request and a preview shape are required.')
     shape, command, control = data['shape'], data['request'], data.get('control') is True
     if any(type(shape.get(key)) is not int or not low <= shape[key] <= high
-           for key, low, high in (('width', 160, 2560), ('height', 160, 2560), ('columns', 1, 8), ('rows', 1, 8))):
+           for key, low, high in (('width', 128, 2560), ('height', 128, 2560), ('columns', 1, 8), ('rows', 1, 8))):
         raise ValueError('Invalid preview shape.')
     service = command.get('service')
     if not isinstance(service, str) or not re.fullmatch(r'[a-z0-9_]{1,64}\.[a-z0-9_]{1,64}', service) or command.get('templates'):

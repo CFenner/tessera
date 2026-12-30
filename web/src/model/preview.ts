@@ -32,7 +32,7 @@ export const profileOf = ({ board, dpi, look }: GlassKind) => {
 };
 
 export function validPreviewShape(shape: ScreenShape): boolean {
-  return [shape.width, shape.height].every(n => Number.isInteger(n) && n >= 160 && n <= 2560)
+  return [shape.width, shape.height].every(n => Number.isInteger(n) && n >= 128 && n <= 2560)
     && [shape.columns, shape.rows].every(n => Number.isInteger(n) && n >= 1 && n <= 8)
     && shape.columns * shape.rows <= 64
     && !!profileOf(shape);

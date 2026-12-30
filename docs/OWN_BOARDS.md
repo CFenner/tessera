@@ -30,6 +30,9 @@ does_not_work: ["Sound: the codec has no driver yet"]
 not_tested: [Standing up]
 ```
 
+The glass is 128 to 2560 pixels on each side and 60 to 500 dpi. The preview takes the same sizes
+(`preview_init` in `web/wasm/firmware_preview.cpp`, `validPreviewShape` in `web/src/model/preview.ts`).
+
 The three lists are required, also when they are empty (`[]`): who leaves one out has not said there is nothing. `choices`
 may be there as in `boards.yaml`.
 

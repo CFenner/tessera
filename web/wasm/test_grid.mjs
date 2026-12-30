@@ -67,4 +67,12 @@ assert.equal(now.boxes.length, 6);
 // The same grid again is no change: the cards stay, the layout comes through.
 assert.equal(deliver([3, 2], [0, 1]), 'Synced');
 assert.equal(placed().boxes.length, 2);
+
+// The smallest glass, 128 x 128 (an M5Stack AtomS3): one card. A pixel less is no glass.
+assert.equal((await createFirmware({ board: 'cyd' }))._preview_init(127, 128, 143, 1, 1), 0);
+const small = await createFirmware({ board: 'cyd' });
+assert.equal(small._preview_init(128, 128, 143, 1, 1), 1);
+small._preview_time(32, 1789401840, 7200); small._preview_render();
+assert.equal(JSON.parse(small.ccall('preview_layout', 'string', [], [])).columns, 1);
+
 console.log('PASS grids: begin changes the grid, a card per cell, tiles in their cells, a grid it does not take refused');
